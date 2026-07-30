@@ -1,0 +1,82 @@
+---
+import heroMark from "../assets/hero/mark.svg";
+
+const words = [
+	{ text: "In", italic: true },
+	{ text: "between", italic: true },
+	{ text: "the", italic: false },
+	{ text: "agency", italic: false },
+	{ text: "&", italic: false },
+	{ text: "the", italic: false },
+	{ text: "hire", italic: false },
+];
+
+const revealDelayStart = 150;
+const revealDelayStep = 60;
+---
+
+<section class="bg-white">
+	<div class="mx-auto flex max-w-[1920px] items-start justify-between p-[100px]">
+		<div class="flex w-[1720px] flex-col items-start">
+			<p
+				class="font-display w-full text-[140px] leading-none tracking-[-2.8px] text-black"
+			>
+				{words.map((word, i) => (
+					<>
+						<span class="reveal-mask">
+							<span
+								class:list={["reveal-word", { italic: word.italic }]}
+								style={`animation-delay: ${revealDelayStart + i * revealDelayStep}ms`}
+							>
+								{word.text}
+							</span>
+						</span>
+						{i < words.length - 1 && " "}
+					</>
+				))}
+			</p>
+		</div>
+	</div>
+	<div class="mx-auto flex max-w-[1920px] items-start justify-between p-[100px]">
+		<img
+			src={heroMark.src}
+			alt=""
+			width={heroMark.width}
+			height={heroMark.height}
+			class="h-[364px] w-[1720px]"
+		/>
+	</div>
+</section>
+
+<style>
+	.reveal-mask {
+		display: inline-block;
+		overflow: hidden;
+		vertical-align: top;
+		padding-bottom: 0.25em;
+		margin-bottom: -0.25em;
+	}
+
+	.reveal-word {
+		display: inline-block;
+		line-height: 0.9;
+		transform: translateY(110%);
+		opacity: 0;
+		animation: reveal-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	@keyframes reveal-up {
+		to {
+			transform: translateY(0);
+			opacity: 1;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.reveal-word {
+			animation: none;
+			transform: none;
+			opacity: 1;
+		}
+	}
+</style>

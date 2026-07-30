@@ -1,0 +1,31 @@
+---
+import Logo from "../assets/header/logo.svg";
+import Divider from "../assets/header/divider.svg";
+---
+
+<header class="bg-white">
+	<div
+		class="mx-auto flex max-w-[1920px] items-center justify-between gap-8 px-[100px] py-[50px]"
+	>
+		<div class="flex items-center gap-[15px]">
+			<img src={Logo.src} alt="Cups" class="h-[30px] w-[144px]" />
+			<img src={Divider.src} alt="" aria-hidden="true" class="h-[34px] w-[3px]" />
+			<p
+				class="whitespace-nowrap font-['Helvetica_Neue',_Arial,_sans-serif] text-[30px] font-medium text-black"
+			>
+				Fractional Creative Leadership for Ambitious Brands
+			</p>
+		</div>
+		<nav
+			class="flex items-start gap-[31px] font-['Helvetica_Neue',_Arial,_sans-serif] text-[20px] font-medium text-black"
+		>
+			<a href="/about">About</a>
+			<a
+				href="/projects"
+				class="underline decoration-solid decoration-from-font [text-underline-position:from-font]"
+				>Projects</a
+			>
+			<a href="/contact">Contact</a>
+		</nav>
+	</div>
+</header>
