@@ -1,5 +1,5 @@
 ---
-import heroMarkRaw from "../assets/hero/mark.svg?raw";
+import heroMark from "../assets/hero/mark.svg";
 
 const words = [
 	{ text: "In", italic: true },
@@ -38,44 +38,15 @@ const revealDelayStep = 60;
 		</div>
 	</div>
 	<div class="mx-auto flex max-w-[1920px] items-start justify-between p-[100px]">
-		<div class="hero-mark h-[364px] w-[1720px]" set:html={heroMarkRaw} />
+		<img
+			src={heroMark.src}
+			alt=""
+			width={heroMark.width}
+			height={heroMark.height}
+			class="h-[364px] w-[1720px]"
+		/>
 	</div>
 </section>
-
-<noscript>
-	<style>
-		#hero-mark-path {
-			fill-opacity: 1 !important;
-			stroke: none !important;
-		}
-	</style>
-</noscript>
-
-<script>
-	const path = document.querySelector<SVGPathElement>("#hero-mark-path");
-	const reduceMotion = window.matchMedia(
-		"(prefers-reduced-motion: reduce)",
-	).matches;
-
-	if (path) {
-		if (reduceMotion) {
-			path.style.fillOpacity = "1";
-			path.style.stroke = "none";
-		} else {
-			const length = path.getTotalLength();
-			path.style.strokeDasharray = `${length}`;
-			path.style.strokeDashoffset = `${length}`;
-			// Force a style flush so the transition below animates from this value.
-			path.getBoundingClientRect();
-			path.style.transition =
-				"stroke-dashoffset 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.5s, fill-opacity 0.6s ease-out 1.6s";
-			requestAnimationFrame(() => {
-				path.style.strokeDashoffset = "0";
-				path.style.fillOpacity = "1";
-			});
-		}
-	}
-</script>
 
 <style>
 	.reveal-mask {
@@ -107,18 +78,5 @@ const revealDelayStep = 60;
 			transform: none;
 			opacity: 1;
 		}
-	}
-
-	.hero-mark :global(svg) {
-		display: block;
-		width: 100%;
-		height: 100%;
-	}
-
-	.hero-mark :global(#hero-mark-path) {
-		fill: black;
-		fill-opacity: 0;
-		stroke: black;
-		stroke-width: 2;
 	}
 </style>
